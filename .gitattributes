@@ -1,0 +1,2 @@
+submission/** -text
+submission/**/*.jar filter=lfs diff=lfs merge=lfs -text

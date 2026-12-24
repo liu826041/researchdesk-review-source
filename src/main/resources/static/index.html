@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>医据 MedEvidence · 中文阅读工作台</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧬</span>
+    <div>
+      <h1>医据 MedEvidence</h1>
+      <p class="subtitle">中文医学文献证据追溯 · 多智能体协作工作台</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-demo" class="btn primary">⚡ 一键生成演示数据</button>
+    <button id="btn-refresh" class="btn ghost">🔄 刷新</button>
+    <span id="health-badge" class="badge">检测中…</span>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- 左侧：项目 & 文献 -->
+  <aside class="panel panel-left">
+    <section class="panel-block">
+      <div class="panel-title">
+        <span>📁 项目</span>
+        <button id="btn-new-project" class="btn tiny">+ 新建</button>
+      </div>
+      <div class="project-form hidden" id="project-form">
+        <input id="new-project-name" placeholder="项目名称" />
+        <input id="new-project-desc" placeholder="说明（可选）" />
+        <button id="btn-create-project" class="btn tiny primary">创建</button>
+      </div>
+      <ul id="project-list" class="chip-list"></ul>
+    </section>
+
+    <section class="panel-block">
+      <div class="panel-title">
+        <span>📚 文献 <small id="paper-count"></small></span>
+        <label class="btn tiny file-btn">
+          上传 PDF
+          <input type="file" id="pdf-input" accept="application/pdf" hidden />
+        </label>
+      </div>
+      <ul id="paper-list" class="paper-list"></ul>
+    </section>
+
+    <section class="panel-block">
+      <div class="panel-title">🔎 项目内检索</div>
+      <div class="search-row">
+        <input id="search-input" placeholder="输入关键词，如 舒张压、ACEI、HbA1c" />
+        <button id="btn-search" class="btn tiny">搜</button>
+      </div>
+      <ul id="search-results" class="chunk-list"></ul>
+    </section>
+  </aside>
+
+  <!-- 中间：任务 & 结论 -->
+  <section class="panel panel-center">
+    <div class="tabs">
+      <button class="tab active" data-tab="query">💡 无证据提问</button>
+      <button class="tab" data-tab="tasks">📝 历史任务</button>
+    </div>
+
+    <div id="tab-query" class="tab-content">
+      <div class="panel-block">
+        <div class="panel-title">针对选中项目提问（无预先证据）</div>
+        <textarea id="claim-input" rows="3" placeholder="例：合并用药能否降低收缩压？"></textarea>
+        <div class="row">
+          <button id="btn-create-task" class="btn primary">🚀 发送阅读智能体</button>
+          <button id="btn-compare" class="btn ghost">📊 跨项目对比</button>
+        </div>
+        <p class="hint">提示：真实 LLM 需在后端 application.yml 配置 medevidence.llm；未配置时仅走检索验证。</p>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-title">
+          <span>✍️ 原文核验（改错页码）</span>
+          <small id="verify-meta"></small>
+        </div>
+        <div class="verify-row">
+          <select id="verify-paper"><option value="">选文献…</option></select>
+          <input id="verify-page" type="number" min="1" placeholder="页码" style="width:80px" />
+        </div>
+        <textarea id="verify-quote" rows="2" placeholder="粘贴原文片段，如：A UNIQUE SENTENCE FOR VERIFICATION TESTING."></textarea>
+        <div class="row">
+          <button id="btn-verify" class="btn primary">🔍 核验</button>
+          <span id="verify-result"></span>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-title">结论列表</div>
+        <div id="claims-placeholder" class="placeholder">暂无结论。创建任务或导入导出文件后会显示在这里。</div>
+        <table id="claims-table" class="data-table hidden">
+          <thead>
+            <tr><th>#</th><th>陈述</th><th>分类</th><th>支持状态</th><th>证据</th><th>动作</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="row">
+          <button id="btn-export-csv" class="btn">📤 导出 CSV</button>
+          <button id="btn-export-excel" class="btn">📊 导出 Excel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-tasks" class="tab-content hidden">
+      <div id="tasks-container"></div>
+    </div>
+  </section>
+
+  <!-- 右侧：原文页预览 -->
+  <aside class="panel panel-right">
+    <div class="panel-title">📖 原文页预览</div>
+    <div class="page-header row">
+      <strong id="page-paper-name">请点击结论或文献列表</strong>
+      <span>
+        <button id="btn-prev-page" class="btn tiny">◀</button>
+        <span id="page-indicator">-</span>
+        <button id="btn-next-page" class="btn tiny">▶</button>
+      </span>
+    </div>
+    <pre id="page-body" class="page-body">暂无内容。从左侧上传 PDF 或点击中间结论条目即可跳转。</pre>
+    <div class="chunk-highlight" id="chunk-highlight"></div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <span id="status-bar">就绪</span>
+  <span>MedEvidence v0.3 · 对接 Spring Boot + H2 · 原生无依赖前端</span>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>

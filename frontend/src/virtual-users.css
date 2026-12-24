@@ -1,0 +1,204 @@
+/* ===== 虚拟用户测试视图 · 视觉重构 ===== */
+
+.vu-root {
+  height: 100vh;
+  background: var(--bg, #F6F8FB);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.vu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3, 12px) var(--space-5, 20px);
+  background: linear-gradient(135deg, var(--navy, #0D1F3C) 0%, var(--navy-soft, #1B2F55) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md, 0 4px 14px rgba(13, 31, 60, 0.08));
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+}
+.vu-header h3 {
+  margin: 0;
+  font-size: var(--fs-xl, 18px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.vu-header small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--fs-sm, 12px);
+}
+.vu-header .btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  font-size: var(--fs-sm, 12px);
+}
+.vu-header .btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.vu-toolbar {
+  padding: var(--space-3, 12px) var(--space-5, 20px);
+  background: var(--card, #FFFFFF);
+  border-bottom: 1px solid var(--border, #DBE2EC);
+  display: flex;
+  gap: var(--space-2, 8px);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vu-toolbar .vu-counter {
+  margin-left: auto;
+  color: var(--text-muted, #5C6678);
+  font-size: var(--fs-sm, 12px);
+  font-weight: 500;
+}
+.vu-toolbar .vu-counter b {
+  color: var(--evidence, #1EA7A4);
+  font-size: var(--fs-md, 15px);
+}
+
+.vu-body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-4, 16px) var(--space-5, 20px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-3, 12px);
+  align-content: start;
+}
+
+.vu-card {
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--border, #DBE2EC);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(13, 31, 60, 0.06));
+  padding: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  transition: box-shadow var(--dur-base, 200ms) var(--ease-out),
+              transform var(--dur-fast, 120ms) var(--ease-out);
+}
+.vu-card:hover {
+  box-shadow: var(--shadow-md, 0 4px 14px rgba(13, 31, 60, 0.08));
+  transform: translateY(-1px);
+}
+.vu-card.is-running {
+  border-color: var(--evidence, #1EA7A4);
+  background: linear-gradient(135deg, var(--evidence-soft, #E3F7F7) 0%, var(--card, #FFFFFF) 100%);
+}
+.vu-card.is-done {
+  border-color: var(--ok, #2E8B57);
+}
+.vu-card.is-failed {
+  border-color: var(--danger, #C0392B);
+  background: var(--danger-soft, #FDECEA);
+}
+
+.vu-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+.vu-card-title b {
+  font-size: var(--fs-md, 15px);
+  color: var(--navy, #0D1F3C);
+  font-weight: 600;
+}
+.vu-card-title .status-running {
+  background: var(--evidence-soft, #E3F7F7);
+}
+
+.vu-card-task {
+  font-size: var(--fs-sm, 12px);
+  color: var(--text-muted, #5C6678);
+  line-height: 1.6;
+}
+
+.vu-card-progress {
+  height: 4px;
+  background: var(--card-alt, #F0F3F8);
+  border-radius: var(--radius-pill, 999px);
+  overflow: hidden;
+}
+.vu-card-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--evidence, #1EA7A4), var(--evidence-dark, #0D6B69));
+  border-radius: var(--radius-pill, 999px);
+  transition: width var(--dur-slow, 320ms) var(--ease-out);
+}
+
+.vu-card-log {
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--fs-micro, 11px);
+  color: var(--text-muted, #5C6678);
+  background: var(--card-alt, #F0F3F8);
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  border-radius: var(--radius-sm, 6px);
+  max-height: 90px;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.vu-card-log .log-warn { color: var(--amber, #D68910); }
+.vu-card-log .log-err { color: var(--danger, #C0392B); }
+.vu-card-log .log-ok { color: var(--ok, #2E8B57); }
+
+.vu-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm, 12px);
+  color: var(--text-soft, #848FA3);
+}
+
+.vu-summary {
+  padding: var(--space-3, 12px) var(--space-5, 20px);
+  background: var(--card, #FFFFFF);
+  border-top: 1px solid var(--border, #DBE2EC);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3, 12px);
+}
+@media (max-width: 760px) {
+  .vu-summary { grid-template-columns: repeat(2, 1fr); }
+  .vu-header h3 { font-size: var(--fs-lg, 16px); }
+}
+.vu-summary .vu-stat {
+  text-align: center;
+  padding: var(--space-2, 8px);
+  background: var(--card-alt, #F0F3F8);
+  border-radius: var(--radius-sm, 6px);
+}
+.vu-summary .vu-stat b {
+  display: block;
+  font-size: var(--fs-xl, 18px);
+  color: var(--navy, #0D1F3C);
+  font-weight: 700;
+}
+.vu-summary .vu-stat small {
+  font-size: var(--fs-sm, 12px);
+  color: var(--text-muted, #5C6678);
+}
+.vu-summary .vu-stat.is-running b { color: var(--evidence, #1EA7A4); }
+.vu-summary .vu-stat.is-done b { color: var(--ok, #2E8B57); }
+.vu-summary .vu-stat.is-failed b { color: var(--danger, #C0392B); }
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .vu-card,
+  .vu-card > *,
+  .vu-card-title *,
+  .vu-card-progress > div {
+    transition: none !important;
+    animation: none !important;
+  }
+  .vu-card:hover { transform: none !important; }
+}

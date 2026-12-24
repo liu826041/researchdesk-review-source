@@ -1,0 +1,8 @@
+import {useState} from 'react';
+import {corpusApi,type CorpusPaper} from '../api';
+export function CorpusEdges({id,selected,onSelect}:{id:string;selected:string[];onSelect:(p:CorpusPaper)=>void}){
+ const [related,setRelated]=useState<Awaited<ReturnType<typeof corpusApi.related>>>([]);
+ const [edges,set]=useState<Awaited<ReturnType<typeof corpusApi.neighbors>>|null>(null),[busy,load]=useState(false),[error,fail]=useState('');
+ async function open(){load(true);fail('');try{const [topics,studies]=await Promise.all([corpusApi.neighbors(id),corpusApi.related(id)]);setRelated(studies);set(topics)}catch(e){fail(String(e))}finally{load(false)}}
+ return <><button disabled={busy} onClick={()=>edges?set(null):void open()}>{busy?'查找关联…':edges?'收起关联':'沿主题图谱扩展'}</button>{error&&<p role="alert">{error}</p>}{edges&&<section aria-label="图谱邻接证据"><h4>值得对照的研究</h4><p>按共享专业主题的稀有程度排序。展开研究可以核对来源，也可将它加入同一专题。</p>{related.map(({paper,sharedTerms})=><details key={paper.id}><summary>{paper.title}</summary><p>共同主题 · {sharedTerms.join("、")}</p><a href={"https://pubmed.ncbi.nlm.nih.gov/"+paper.id+"/"} target="_blank" rel="noreferrer">PMID {paper.id}</a> <button disabled={!selected.includes(paper.id)&&selected.length>=12} onClick={()=>onSelect(paper)}>{selected.includes(paper.id)?"移出专题":"加入专题对照"}</button></details>)}<h4>延伸主题</h4><p>本篇 → 共享专业主题的论文 → 这些论文标引的其他主题。计数为关联论文数。</p>{edges.length===0&&<p>未找到可追溯的主题路径。</p>}{edges.map(e=><p key={e.term}><b>{e.term}</b> · {e.shared} 篇　{e.pmids.map(pid=><a key={pid} href={'https://pubmed.ncbi.nlm.nih.gov/'+pid+'/'} target="_blank" rel="noreferrer">{pid} ↗　</a>)}</p>)}</section>}</>
+}

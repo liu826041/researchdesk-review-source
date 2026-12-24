@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: medevidence
+  datasource:
+    url: jdbc:h2:file:./data/medevidence;AUTO_SERVER=TRUE;MODE=MySQL;NON_KEYWORDS=YEAR;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 30MB
+
+server:
+  address: 127.0.0.1
+  port: 8080
+
+# 真实 LLM 网关配置：base-url、api-key 或 model 任一项为空即进入 "无 key 检索模式"。
+medevidence:
+  llm:
+    base-url: ${LLM_BASE_URL:}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:}
+    max-tokens: 2048
+    timeout-seconds: 60
+
+logging:
+  level:
+    com.medevidence: DEBUG
+    org.springframework.jdbc: WARN

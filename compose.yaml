@@ -1,0 +1,16 @@
+services:
+  researchdesk:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RESEARCHDESK_PORT:-10000}:10000"
+    environment:
+      RESEARCHDESK_VECTOR_JDBC_URL: "${RESEARCHDESK_VECTOR_JDBC_URL:-}"
+      PORT: "10000"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+    volumes:
+      - papers:/opt/researchdesk/data
+volumes:
+  papers:

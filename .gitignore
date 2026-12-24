@@ -1,0 +1,41 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+application-local.*
+*.pem
+*.key
+settings-local.xml
+
+# Uploaded documents, local database and logs
+data/
+uploads/
+storage/
+logs/
+*.log
+*.mv.db
+*.trace.db
+*.pdf
+
+# Build and IDE files
+target/
+node_modules/
+dist/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Review evidence before publishing screenshots
+evidence/private/
+
+# Session scratch / debug scripts (not deliverables)
+__tags*
+__tail*
+fix.ps1
+audit.ps1
+*.tsbuildinfo
+check_api.mjs
+test_tasks.mjs
+frontend/scripts/
